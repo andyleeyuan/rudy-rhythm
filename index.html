@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#291631">
+<title>圖奇魯迪！後起身節奏祭｜PC 節奏遊戲</title>
+<meta name="description" content="45 秒試玩與全曲挑戰，支援鍵盤與滑鼠。原理迪安以 AI 輔助製作，非官方同人想像。角色互動來自實況梗與同人設定，不代表現實關係。">
+<link rel="icon" href="./seal.svg">
+  <script type="module" crossorigin src="./assets/index-DIJZ5wjj.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BpQlvriP.css">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true">
+ <defs>
+  <symbol id="sound" viewBox="0 0 24 24"><path d="M3 9H7L13 4V20L7 15H3Z" fill="currentColor"/><path d="M16 8Q20 12 16 16M19 5Q26 12 19 19"/></symbol>
+  <symbol id="mute" viewBox="0 0 24 24"><path d="M3 9H7L13 4V20L7 15H3Z" fill="currentColor"/><path d="M17 10L22 15M17 15L22 10"/></symbol>
+  <symbol id="gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.7" stroke-width="5"/><path stroke-width="3.6" d="M12 2V4M12 20V22M2 12H4M20 12H22M4.8 4.8L6.5 6.5M17.5 17.5L19.2 19.2M4.8 19.2L6.5 17.5M17.5 6.5L19.2 4.8"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4H9M15 4H20V9M4 15V20H9M15 20H20V15"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4L20 12L6 20Z"/></symbol>
+  <symbol id="book" viewBox="0 0 24 24"><path d="M12 7Q9 4 2 5V19Q9 18 12 21Q15 18 22 19V5Q15 4 12 7V21"/></symbol>
+  <symbol id="saveIcon" viewBox="0 0 24 24"><path d="M12 3V15M6 10L12 16L18 10M3 16V21H21V16"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="5" d="M7.5 5V19M16.5 5V19"/></symbol>
+  <symbol id="heart" viewBox="0 0 48 44">
+   <path fill="#ff3859" stroke="#3a1432" stroke-width="4" d="M24 41C19 38 3 26 3 15C3 1 18-1 24 9C30-1 45 1 45 15C45 26 29 38 24 41Z"/>
+   <path fill="#be1949" d="M6 19Q24 36 42 19Q38 28 24 38Q10 28 6 19"/>
+   <path d="M10 15Q11 9 16 10" stroke="#fff3da" stroke-width="4" stroke-linecap="round" fill="none"/>
+  </symbol>
+  <symbol id="star" viewBox="0 0 40 40"><path d="M20 1L25 14L39 16L28 25L31 39L20 32L9 39L12 25L1 16L15 14Z" fill="currentColor"/></symbol>
+ </defs>
+</svg>
+<main id="game" aria-label="圖奇魯迪！後起身節奏祭">
+ <section id="home">
+  <canvas id="titleStage" width="1600" height="900" aria-hidden="true"></canvas>
+  <nav>
+    <button class="round" id="audio" aria-label="切換聲音"><svg><use href="#sound"/></svg></button>
+    <button class="round" id="options" aria-label="節奏設定"><svg><use href="#gear"/></svg></button>
+    <button class="round" id="full" aria-label="全螢幕"><svg><use href="#expand"/></svg></button>
+  </nav>
+  <button id="difficulty" aria-haspopup="dialog">選擇難度 <b></b> ▾</button>
+  <div id="lengths" role="group" aria-label="歌曲長度"><button id="shortSong">試玩 0:45</button><button id="fullSong">全曲 3:31</button></div>
+  <h1 id="logo" aria-label="圖奇魯迪！後起身節奏祭"></h1>
+  <div class="menu"><button id="start" class="cta"><svg><use href="#play"/></svg><span>開始挑戰</span></button>
+  <div class="links"><button id="how" class="link"><svg><use href="#book"/></svg>玩法說明</button>
+  <button id="configure" class="link"><svg viewBox="0 0 28 22" aria-hidden="true"><rect x="1" y="3" width="26" height="17" rx="3"/><path d="M6 8h1m4 0h1m4 0h1m4 0h1M6 12h1m4 0h1m4 0h1m4 0h1M10 16h8"/></svg>按鍵配置</button></div></div>
+  <small id="best"></small><small class="credit">原理迪安　✦　AI 輔助製作・非官方同人</small>
+ </section>
+ <section id="show" hidden>
+   <div id="scene"><div id="shot"></div><div id="inset" hidden></div><div id="burst"></div></div>
+   <header>
+    <div class="score"><label>SCORE</label><b id="score">000000</b></div>
+    <div class="progress"><span id="chapter"></span><span id="time"></span><div><i id="progress"></i><svg id="cursor" aria-hidden="true"><use href="#star"/></svg></div></div>
+    <div class="life"><span id="hp"></span><button id="pauseBtn" class="round" aria-label="暫停"><svg><use href="#pause"/></svg></button></div>
+   </header>
+   <div id="streak"><b id="combo">0</b>COMBO<div id="growth"><span id="form"></span><div id="gems" aria-hidden="true"></div></div></div><div id="buff" hidden></div>
+   <div id="cue"></div><div id="lane"><canvas id="mascot" width="288" height="246" aria-hidden="true"></canvas></div>
+   <div id="judgement" hidden><strong></strong><small></small></div>
+   <div id="pads"></div>
+   <div id="countdown" hidden></div>
+ </section>
+ <section id="result" hidden>
+  <div id="award"><canvas id="cast" width="1080" height="940" aria-hidden="true"></canvas><strong></strong><span></span></div>
+  <div class="exports">
+   <button id="saveCard"><svg><use href="#saveIcon"/></svg>儲存戰績卡</button>
+   <button id="previewCard">預覽與分享</button>
+  </div>
+  <small id="saveNotice" role="status"></small>
+  <article class="paper">
+   <h2>後起身成績單</h2><div id="rank" aria-label="評級"></div>
+   <div id="points"></div><div id="report"></div><div id="advice"></div>
+   <button id="again" class="cta"><svg><use href="#play"/></svg>再練一次</button>
+   <div class="row"><button id="back">回標題</button><button id="switchLevel">換難度</button><button id="adjust">調整節拍</button></div>
+  </article>
+  <dialog id="cardView" aria-label="戰績卡預覽">
+   <div class="cardLayout">
+    <img id="photo" alt="戰績卡">
+    <div class="cardActions">
+     <h2>戰績卡</h2>
+     <div class="formats"><button id="vertical">直式 4:5</button><button id="horizontal">橫式 16:9</button></div>
+     <small id="cardNotice" role="status"></small>
+     <button id="downloadCard"><svg><use href="#saveIcon"/></svg>儲存圖片</button>
+     <button id="shareCard" hidden>分享圖片</button>
+     <button id="closeCard">回成績單</button>
+    </div>
+   </div>
+  </dialog>
+ </section>
+ <div id="overlay" hidden>
+   <article class="paper" role="dialog" aria-modal="true" aria-labelledby="heading">
+    <h2 id="heading"></h2><div id="details"></div>
+    <button class="cta" id="ok">知道了</button>
+   </article>
+ </div>
+ <div id="status" hidden role="status"></div>
+</main>
+</body>
+</html>
